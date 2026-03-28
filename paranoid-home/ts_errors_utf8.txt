@@ -1,0 +1,9 @@
+﻿app/api/chat/route.ts(9,11): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+app/api/letter/route.ts(8,11): error TS2580: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`.
+app/dashboard/page.tsx(110,72): error TS2339: Property 'habitStars' does not exist on type 'unknown'.
+app/dashboard/page.tsx(140,88): error TS7006: Parameter '_' implicitly has an 'any' type.
+app/dashboard/page.tsx(140,91): error TS7006: Parameter 'i' implicitly has an 'any' type.
+app/dashboard/page.tsx(156,52): error TS7006: Parameter 'star' implicitly has an 'any' type.
+app/dashboard/page.tsx(156,58): error TS7006: Parameter 'i' implicitly has an 'any' type.
+app/dashboard/page.tsx(202,83): error TS2339: Property 'sessions' does not exist on type 'unknown'.
+components/VoiceInput.tsx(6,29): error TS2307: Cannot find module '../../lib/store' or its corresponding type declarations.
