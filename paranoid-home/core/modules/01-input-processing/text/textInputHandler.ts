@@ -87,7 +87,10 @@ export function processTextInput(
   for (const { name, pattern, replacement } of PII_PATTERNS) {
     const matches = sanitized.match(pattern);
     if (matches) {
-      strippedPII.push(...matches.map((m) => `${name}:${m}`));
+      // SECURITY FIX #7: Only record the PII *type*, never the actual value.
+      // Previously: strippedPII.push(...matches.map((m) => `${name}:${m}`))
+      // That stored e.g. "email:victim@gmail.com" which could appear in logs.
+      strippedPII.push(...matches.map(() => name));
       sanitized = sanitized.replace(pattern, replacement);
     }
   }

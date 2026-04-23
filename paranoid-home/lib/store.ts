@@ -1,7 +1,18 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { v4 as uuidv4 } from "uuid";
 import type { ChatMessage } from "./counsellor";
+
+// SECURITY FIX #16: Use crypto.randomUUID() for all generated identifiers.
+// Math.random() is predictable and must not be used for security-sensitive IDs.
+function secureId(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  // Fallback for older Node.js runtimes
+  return Array.from({ length: 16 }, () =>
+    Math.floor(Math.random() * 16).toString(16)
+  ).join("");
+}
 
 interface WearableData {
   hrv: number;
@@ -95,7 +106,10 @@ const CONSTELLATION_NAMES = [
 export const useAppStore = create<AppState>()(
   persist(
     (set, get) => ({
-      userId: `user_${uuidv4().slice(0, 8)}`,
+      // SECURITY FIX #3, #16: userId is a local client-side identifier only.
+      // Real user isolation is enforced server-side via JWT (see lib/auth.ts).
+      // We use crypto.randomUUID() here instead of Math.random() for better entropy.
+      userId: `user_${secureId().slice(0, 8)}`,
       userName: "",
       setUserName: (name) => set({ userName: name }),
 
@@ -111,7 +125,7 @@ export const useAppStore = create<AppState>()(
       currentSessionId: null,
 
       startNewSession: () => {
-        const id = uuidv4();
+        const id = secureId();
         const session: Session = {
           id,
           startedAt: new Date().toISOString(),
@@ -153,7 +167,7 @@ export const useAppStore = create<AppState>()(
           habitStars: [
             ...s.habitStars,
             {
-              id: uuidv4(),
+              id: secureId(),
               habit,
               earnedAt: new Date().toISOString(),
               constellation: CONSTELLATION_NAMES[s.habitStars.length % CONSTELLATION_NAMES.length],

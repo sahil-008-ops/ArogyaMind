@@ -1,4 +1,4 @@
-import type { SessionContext } from "../../03-context-management/types";
+import type { SessionContext } from "../03-context-management/types";
 
 /**
  * Module 5 - Response Generation Engine

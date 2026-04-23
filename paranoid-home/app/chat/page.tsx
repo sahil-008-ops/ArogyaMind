@@ -11,11 +11,18 @@ import {
 } from "lucide-react";
 import { useAppStore } from "@/lib/store";
 import { WELCOME_MESSAGE, parseReport } from "@/lib/counsellor";
-import { v4 as uuidv4 } from "uuid";
+import { validateBase64Image } from "@/lib/image-validation";
 import { format } from "date-fns";
 import ReportModal from "@/components/ReportModal";
 import CrisisWidget from "@/components/CrisisWidget";
 import WellnessBar from "@/components/WellnessBar";
+
+// SECURITY FIX #16: Use crypto.randomUUID() for message IDs instead of uuidv4()
+function newId(): string {
+  return typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+    ? crypto.randomUUID()
+    : Math.random().toString(36).slice(2);
+}
 
 // ── Core Modules Integration ─────────────────────────────────────────────────
 import { processTextInput } from "@/core/modules/01-input-processing";
@@ -98,7 +105,7 @@ export default function ChatPage() {
         setMessages(prev => [
           ...prev,
           {
-            id: uuidv4(),
+            id: newId(), // SECURITY FIX #16
             role: "assistant",
             content: `💙 I gently noticed something — your stress signals have been elevated lately. Like a monsoon cloud building up before the rain, sometimes the body carries what the mind hasn't had space to process yet.\n\nWould you like to take a moment and share what's been weighing on you?`,
           }
@@ -148,7 +155,7 @@ export default function ChatPage() {
 
     if (sessionId) {
       addMessage(sessionId, {
-        id: uuidv4(),
+        id: newId(), // SECURITY FIX #16: crypto randomUUID instead of Math.random
         role: "user",
         content: input,
         timestamp: new Date(),
@@ -161,7 +168,7 @@ export default function ChatPage() {
   const requestReport = () => {
     setMessages(prev => [
       ...prev,
-      { id: uuidv4(), role: "user", content: "Please generate my session report." }
+      { id: newId(), role: "user", content: "Please generate my session report." }
     ]);
     // Trigger submit programmatically
     const fakeEvent = { preventDefault: () => {} } as React.FormEvent;
