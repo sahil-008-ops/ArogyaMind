@@ -12,39 +12,6 @@ interface Props {
   onStarEarned: (habit: string) => void;
 }
 
-function ArcOfResilience({ score = 75 }: { score?: number }) {
-  const arc = score / 100;
-  return (
-    <div className="flex flex-col items-center justify-center py-4 mb-2">
-      <p className="text-xs font-mono text-white/40 uppercase mb-6 tracking-wider">Arc of Resilience</p>
-      <div className="relative w-48 h-24 overflow-hidden">
-        <svg className="absolute w-full h-48 left-0 top-0" viewBox="0 0 200 200">
-          <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="rgba(255,255,255,0.05)" strokeWidth="12" strokeLinecap="round" />
-          <motion.path 
-            d="M 20 100 A 80 80 0 0 1 180 100" 
-            fill="none" 
-            stroke="url(#arc-gradient)" 
-            strokeWidth="12" 
-            strokeLinecap="round"
-            strokeDasharray={`${Math.PI * 80}`}
-            initial={{ strokeDashoffset: Math.PI * 80 }}
-            animate={{ strokeDashoffset: Math.PI * 80 * (1 - arc) }}
-            transition={{ duration: 1.5, ease: "easeOut", delay: 0.3 }}
-          />
-          <defs>
-            <linearGradient id="arc-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#38BDF8" />
-              <stop offset="100%" stopColor="#818CF8" />
-            </linearGradient>
-          </defs>
-        </svg>
-      </div>
-      <p className="text-2xl font-display text-white mt-2">{score}%</p>
-      <p className="text-[10px] text-white/30 font-mono mt-0.5">Emotional Capacity</p>
-    </div>
-  );
-}
-
 export default function ReportModal({ report, onClose, onStarEarned }: Props) {
   const reportRef = useRef<HTMLDivElement>(null);
 
@@ -156,20 +123,6 @@ export default function ReportModal({ report, onClose, onStarEarned }: Props) {
         y += wrapped.length * 5.5 + 2;
       });
 
-      // Cultural Prescription
-      if (report.culturalPrescription) {
-        if (y > 250) { pdf.addPage(); y = 20; }
-        section("CULTURAL RESET");
-        pdf.setTextColor(200, 150, 20); // Gold color
-        pdf.text("✧", margin, y);
-        pdf.setTextColor(60, 60, 80);
-        const wrapped = pdf.splitTextToSize(report.culturalPrescription, maxW - 6);
-        wrapped.forEach((line: string, li: number) => {
-          pdf.text(line, margin + 5, y + li * 5.5);
-        });
-        y += wrapped.length * 5.5 + 2;
-      }
-
       // Footer
       y = pdf.internal.pageSize.getHeight() - 15;
       pdf.setDrawColor(100, 80, 180);
@@ -243,10 +196,9 @@ export default function ReportModal({ report, onClose, onStarEarned }: Props) {
             <p className="text-white/35 text-xs font-mono tracking-wider">COUNSELLING SESSION REPORT</p>
           </div>
 
-          {/* Session Summary & Arc */}
+          {/* Session Summary */}
           <div>
-            <ArcOfResilience />
-            <h4 className="text-xs font-mono tracking-wider-2 text-purple-400 uppercase mb-3 mt-4">Session Summary</h4>
+            <h4 className="text-xs font-mono tracking-wider-2 text-purple-400 uppercase mb-3">Session Summary</h4>
             <p className="text-white/75 text-sm leading-relaxed glass px-4 py-3 neon-border-purple">
               {report.sessionSummary}
             </p>
@@ -294,22 +246,6 @@ export default function ReportModal({ report, onClose, onStarEarned }: Props) {
               })}
             </ul>
           </div>
-
-          {/* Cultural Reset */}
-          {report.culturalPrescription && (
-            <motion.div 
-              initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}
-              className="mt-6 border border-yellow-500/30 bg-yellow-500/5 p-4 rounded-2xl relative overflow-hidden"
-            >
-              <div className="absolute top-0 right-0 p-4 opacity-10 text-6xl">🪔</div>
-              <h4 className="text-xs font-mono tracking-wider-2 text-yellow-500 uppercase mb-2 flex items-center gap-2 relative z-10">
-                <span className="text-base">🪔</span> Cultural Reset
-              </h4>
-              <p className="text-yellow-100/80 text-sm leading-relaxed relative z-10 italic">
-                "{report.culturalPrescription}"
-              </p>
-            </motion.div>
-          )}
 
           {/* Earn a star */}
           <motion.button

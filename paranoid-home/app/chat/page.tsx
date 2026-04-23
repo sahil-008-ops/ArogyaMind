@@ -16,8 +16,11 @@ import { format } from "date-fns";
 import ReportModal from "@/components/ReportModal";
 import CrisisWidget from "@/components/CrisisWidget";
 import WellnessBar from "@/components/WellnessBar";
-import EmotionCheckIn from "@/components/EmotionCheckIn";
-import VoiceInput from "@/components/VoiceInput";
+
+// ── Core Modules Integration ─────────────────────────────────────────────────
+import { processTextInput } from "@/core/modules/01-input-processing";
+import { extractTextFeatures } from "@/core/modules/02-feature-extraction";
+import { assessCrisis } from "@/core/modules/04-counseling-engine";
 
 export default function ChatPage() {
   const {
@@ -32,8 +35,6 @@ export default function ChatPage() {
   const [reportData, setReportData] = useState<ReturnType<typeof parseReport>>(null);
   const [showScrollBtn, setShowScrollBtn] = useState(false);
   const [proactiveShown, setProactiveShown] = useState(false);
-  const [hasSelectedMood, setHasSelectedMood] = useState(false);
-  const [moodContext, setMoodContext] = useState<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const chatContainerRef = useRef<HTMLDivElement>(null);
 
@@ -44,15 +45,17 @@ export default function ChatPage() {
   }, []);
 
   const {
-    messages, input, setInput, handleInputChange, handleSubmit,
-    isLoading, setMessages, append
+    messages, input, handleInputChange, handleSubmit,
+    isLoading, setMessages
   } = useChat({
     api: "/api/chat",
-    body: {
-      language: useAppStore.getState().languagePreference,
-      intention: useAppStore.getState().intentionForNextSession,
-    },
-    initialMessages: [],
+    initialMessages: [
+      {
+        id: "welcome",
+        role: "assistant",
+        content: WELCOME_MESSAGE,
+      },
+    ],
     onFinish: (message) => {
       if (!sessionId) return;
 
@@ -123,6 +126,26 @@ export default function ChatPage() {
     e.preventDefault();
     if (!input.trim() || isLoading) return;
 
+    // ── Module 1: Input Processing (PII Sanitization) ──────────────
+    const processed = processTextInput(input, "English");
+    if (processed.strippedPII && processed.strippedPII.length > 0) {
+      console.info("[Module 1] PII stripped:", processed.strippedPII.length, "items");
+    }
+
+    // ── Module 2: Feature Extraction (Sentiment + Crisis) ──────────
+    const features = extractTextFeatures(processed.payload.sanitizedText);
+    console.info("[Module 2] Sentiment:", features.features.sentiment,
+      "| Primary Emotion:", features.features.primaryEmotion,
+      "| Intent:", features.features.intent,
+      "| Topics:", features.features.topics);
+
+    // ── Module 4: Crisis Assessment ────────────────────────────────
+    const crisis = assessCrisis(features.features);
+    if (crisis.isCrisis) {
+      console.warn("[Module 4] CRISIS DETECTED — Severity:", crisis.severity);
+      setCrisisWidget(true);
+    }
+
     if (sessionId) {
       addMessage(sessionId, {
         id: uuidv4(),
@@ -132,26 +155,8 @@ export default function ChatPage() {
       });
     }
 
-    // Check for report request
-    if (/generate\s+report|create\s+report|report\s+banao/i.test(input)) {
-      handleSubmit(e);
-      return;
-    }
-
-    let syntheticInput = input;
-    if (moodContext) {
-      syntheticInput = `[MOOD_CONTEXT: User selected "${moodContext}" at session start]\n\n${input}`;
-      setMoodContext(null); // only send once
-    }
-
-    // Call append directly instead of handleSubmit so we can send the synthetic context
-    append({
-      role: "user",
-      content: syntheticInput,
-    });
-    
-    setInput("");
-  }, [input, isLoading, sessionId, addMessage, append, moodContext, setInput, handleSubmit]);
+    handleSubmit(e);
+  }, [input, isLoading, sessionId, handleSubmit, addMessage, setCrisisWidget]);
 
   const requestReport = () => {
     setMessages(prev => [
@@ -224,27 +229,9 @@ export default function ChatPage() {
       <div
         ref={chatContainerRef}
         onScroll={handleScroll}
-        className="flex-1 overflow-y-auto px-4 py-4 space-y-4 relative"
+        className="flex-1 overflow-y-auto px-4 py-4 space-y-4"
         style={{ scrollbarWidth: "thin" }}
       >
-        <AnimatePresence>
-          {!hasSelectedMood && (
-            <motion.div 
-              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-              className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#060814]/80 backdrop-blur-sm"
-            >
-              <EmotionCheckIn 
-                onSelect={(score, label) => {
-                  setHasSelectedMood(true);
-                  useAppStore.getState().setSessionMood(sessionId!, score);
-                  setMoodContext(label);
-                  setMessages([{ id: "welcome", role: "assistant", content: WELCOME_MESSAGE }]);
-                }} 
-              />
-            </motion.div>
-          )}
-        </AnimatePresence>
-
         <AnimatePresence initial={false}>
           {messages.map((msg, i) => (
             <motion.div
@@ -261,19 +248,7 @@ export default function ChatPage() {
               )}
               <div className={msg.role === "assistant" ? "bubble-ai" : "bubble-user"}>
                 <p className="text-white/85 text-sm leading-relaxed whitespace-pre-wrap">
-                  {formatContent(msg.content).split(/(\\s+)/).map((word, wIdx) => {
-                     if (!word.trim()) return <span key={wIdx}>{word}</span>;
-                     return (
-                       <motion.span
-                         key={wIdx}
-                         initial={{ opacity: 0 }}
-                         animate={{ opacity: 1 }}
-                         transition={{ duration: 0.3 }}
-                       >
-                         {word}
-                       </motion.span>
-                     );
-                  })}
+                  {formatContent(msg.content)}
                 </p>
                 <p className="text-white/25 text-xs mt-2">
                   {format(new Date(), "h:mm a")}
@@ -294,12 +269,12 @@ export default function ChatPage() {
               <Sparkles size={12} className="text-white/80" />
             </div>
             <div className="bubble-ai">
-              <div className="flex gap-1.5 items-center py-2 px-1">
+              <div className="flex gap-1.5 items-center py-1">
                 {[0, 1, 2].map(i => (
                   <div
                     key={i}
-                    className="typing-waveform w-1 rounded-full bg-purple-400/60"
-                    style={{ animationDelay: `${i * 0.15}s` }}
+                    className="typing-dot w-2 h-2 rounded-full bg-purple-400/60"
+                    style={{ animationDelay: `${i * 0.2}s` }}
                   />
                 ))}
               </div>
@@ -362,9 +337,6 @@ export default function ChatPage() {
               style={{ lineHeight: "1.5" }}
             />
           </div>
-          
-          <VoiceInput onTranscript={(text) => setInput(prev => (prev ? prev + " " + text : text))} />
-
           <motion.button
             type="submit"
             whileHover={{ scale: 1.08 }}

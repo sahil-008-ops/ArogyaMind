@@ -89,30 +89,6 @@ export const CRISIS_RESOURCES = {
   vandreva_chat: "https://www.vandrevalafoundation.com",
 };
 
-export const CULTURAL_PRESCRIPTIONS = [
-  "Spend 10 minutes with a cup of chai — no phone, just warmth.",
-  "Light a diya this evening. Watch the flame for 3 minutes.",
-  "Step outside and name 5 things you can see, 4 you can hear.",
-  "Call one person you haven't spoken to in a while.",
-  "Write tomorrow's one intention in a notebook before sleeping.",
-];
-
-export function buildSystemPrompt(prefs: { language?: string; intention?: string }) {
-  let prompt = COUNSELLOR_SYSTEM_PROMPT;
-
-  if (prefs.language && prefs.language !== "English") {
-    prompt += `\n\n## Language Preference\nThe user prefers to speak in: ${prefs.language}. Please communicate in this language gently.`;
-  }
-
-  if (prefs.intention) {
-    prompt += `\n\n## Next Session Intention\nUser's prior intention for this session: "${prefs.intention}". Gently hold space for this.`;
-  }
-
-  prompt += `\n\n## Cultural Reset (Report Only)\nWhen responding with the session report, add an extra section at the very end after RECOMMENDATIONS.\nFormat must be:\nCULTURAL RESET:\n[Pick one exactly from the micro-practices list that fits the user's needs]`;
-
-  return prompt;
-}
-
 export type MessageRole = "user" | "assistant" | "system";
 
 export interface ChatMessage {
@@ -130,7 +106,6 @@ export interface SessionReport {
   keyPoints: string[];
   progressIndicators: string;
   recommendations: string[];
-  culturalPrescription?: string;
 }
 
 export function parseReport(raw: string): SessionReport | null {
@@ -143,8 +118,7 @@ export function parseReport(raw: string): SessionReport | null {
   const summaryMatch = content.match(/SESSION SUMMARY:\n([\s\S]*?)(?=\nKEY DISCUSSION POINTS:|$)/);
   const keyPointsMatch = content.match(/KEY DISCUSSION POINTS:\n([\s\S]*?)(?=\nPROGRESS INDICATORS:|$)/);
   const progressMatch = content.match(/PROGRESS INDICATORS:\n([\s\S]*?)(?=\nRECOMMENDATIONS:|$)/);
-  const recsMatch = content.match(/RECOMMENDATIONS:\n([\s\S]*?)(?=\nCULTURAL RESET:|$)/);
-  const culturalMatch = content.match(/CULTURAL RESET:\n([\s\S]*?)$/);
+  const recsMatch = content.match(/RECOMMENDATIONS:\n([\s\S]*?)$/);
 
   const sessionSummary = summaryMatch?.[1]?.trim() ?? "";
   const keyPoints = keyPointsMatch?.[1]
@@ -156,7 +130,6 @@ export function parseReport(raw: string): SessionReport | null {
     ?.split("\n")
     .map(l => l.replace(/^[•\-*]\s*/, "").trim())
     .filter(Boolean) ?? [];
-  const culturalPrescription = culturalMatch?.[1]?.trim();
 
-  return { patientId: "", date: "", sessionSummary, keyPoints, progressIndicators, recommendations, culturalPrescription };
+  return { patientId: "", date: "", sessionSummary, keyPoints, progressIndicators, recommendations };
 }

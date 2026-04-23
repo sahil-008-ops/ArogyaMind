@@ -7,7 +7,7 @@ import {
   ArrowLeft, Star, Sparkles, TrendingUp, Calendar,
   Heart, Moon, Zap, Shield, RefreshCw, Award
 } from "lucide-react";
-import { useAppStore, AppState } from "@/lib/store";
+import { useAppStore, type HabitStar, type Session } from "@/lib/store";
 import { format, parseISO } from "date-fns";
 
 // Wellness Orbit
@@ -107,7 +107,7 @@ function WellnessOrbit({ stressScore, hrv, sleepHours }: {
 }
 
 // Star constellation
-function StarGalaxy({ stars }: { stars: AppState["habitStars"] }) {
+function StarGalaxy({ stars }: { stars: HabitStar[] }) {
   const POSITIONS = [
     { x: 20, y: 30 }, { x: 50, y: 15 }, { x: 80, y: 35 },
     { x: 35, y: 60 }, { x: 65, y: 65 }, { x: 15, y: 75 },
@@ -199,7 +199,7 @@ function StarGalaxy({ stars }: { stars: AppState["habitStars"] }) {
 }
 
 // Session timeline
-function SessionTimeline({ sessions }: { sessions: AppState["sessions"] }) {
+function SessionTimeline({ sessions }: { sessions: Session[] }) {
   return (
     <div className="glass-strong neon-border-blue p-6 rounded-3xl">
       <p className="text-xs font-mono tracking-wider text-white/40 uppercase mb-4 flex items-center gap-2">

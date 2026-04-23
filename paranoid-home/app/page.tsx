@@ -2,8 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useAppStore } from "../lib/store";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Heart, Star, Shield, Brain, ArrowRight,
@@ -68,22 +66,16 @@ const TESTIMONIALS = [
 ];
 
 export default function HomePage() {
-  const router = useRouter();
   const [mounted, setMounted] = useState(false);
   const [testimonialIdx, setTestimonialIdx] = useState(0);
-  const { hasCompletedOnboarding } = useAppStore();
 
   useEffect(() => {
     setMounted(true);
-    if (!hasCompletedOnboarding) {
-      router.replace("/onboarding");
-      return;
-    }
     const t = setInterval(() => setTestimonialIdx(i => (i + 1) % TESTIMONIALS.length), 5000);
     return () => clearInterval(t);
-  }, [hasCompletedOnboarding, router]);
+  }, []);
 
-  if (!mounted || !hasCompletedOnboarding) return null;
+  if (!mounted) return null;
 
   return (
     <div className="relative min-h-screen overflow-hidden">

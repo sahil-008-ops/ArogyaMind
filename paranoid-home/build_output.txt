@@ -1,0 +1,105 @@
+﻿
+> paranoid-home@1.0.0 build
+> next build
+
+node.exe :  ÔÜá Invalid 
+next.config.js options 
+detected: 
+At line:1 char:1
++ & "C:\Program 
+Files\nodejs/node.exe" "C:
+\Users\DELL\AppData\Roamin
+g\n ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo        
+      : NotSpecified: (   
+  ÔÜá Invalid ne...ions   
+  detected: :String) [    
+], RemoteException
+    + FullyQualifiedError 
+   Id : NativeCommandErr  
+  or
+ 
+ ÔÜá     Unrecognized 
+key(s) in object: 'serverC
+omponentsExternalPackages'
+ at "experimental"
+ ÔÜá See more info here: h
+ttps://nextjs.org/docs/mes
+sages/invalid-next-config
+ ÔÜá `experimental.serverC
+omponentsExternalPackages`
+ has been moved to 
+`serverExternalPackages`. 
+Please update your 
+next.config.js file 
+accordingly.
+ ÔÜá Warning: Next.js 
+inferred your workspace 
+root, but it may not be 
+correct.
+ We detected multiple 
+lockfiles and selected 
+the directory of C:\Users\
+DELL\package-lock.json as 
+the root directory.
+ To silence this warning, 
+set 
+`outputFileTracingRoot` 
+in your Next.js config, 
+or consider removing one 
+of the lockfiles if it's 
+not needed.
+   See https://nextjs.org/
+docs/app/api-reference/con
+fig/next-config-js/output#
+caveats for more 
+information.
+ Detected additional 
+lockfiles: 
+   * C:\Users\DELL\Downloa
+ds\paranoid-home\paranoid-
+home\package-lock.json
+
+   Ôû▓ Next.js 15.5.14
+   - Experiments (use with caution):
+     ┬À serverComponentsExternalPackages
+
+   Creating an optimized production build ...
+ Ô£ô Compiled successfully in 16.2s
+   Linting and checking validity of types ...
+   Collecting page data ...
+ ÔÜá Using edge runtime 
+on a page currently 
+disables static 
+generation for that page
+   Generating static pages (0/10) ...
+   Generating static pages (2/10) 
+   Generating static pages (4/10) 
+   Generating static pages (7/10) 
+ Ô£ô Generating static pages (10/10)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+Ôöî Ôùï /                                    6.01 kB         148 kB
+Ôö£ Ôùï /_not-found                            997 B         103 kB
+Ôö£ ãÆ /api/chat                              127 B         102 kB
+Ôö£ ãÆ /api/letter                            127 B         102 kB
+Ôö£ Ôùï /chat                                29.8 kB         182 kB
+Ôö£ Ôùï /dashboard                           5.73 kB         158 kB
+Ôö£ Ôùï /enterprise                          3.07 kB         148 kB
+Ôö£ Ôùï /letter                               135 kB         279 kB
+Ôö£ Ôùï /onboarding                          4.65 kB         145 kB
+Ôöö Ôùï /settings                            5.76 kB         146 kB
++ First Load JS shared by all             102 kB
+  Ôö£ chunks/255-d0abf27710fb94a3.js       45.7 kB
+  Ôö£ chunks/4bd1b696-409494caf8c83275.js  54.2 kB
+  Ôöö other shared chunks (total)          2.19 kB
+
+
+Ôùï  (Static)   prerendered as static content
+ãÆ  (Dynamic)  server-rendered on demand
+

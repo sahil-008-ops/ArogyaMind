@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import AppWrapper from "../components/AppWrapper";
 import "../styles/globals.css";
 
 export const metadata: Metadata = {
@@ -44,11 +43,9 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="font-body antialiased bg-[#060814] text-white">
+      <body className="font-body antialiased">
         <div className="cosmic-bg" />
-        <AppWrapper>
-          {children}
-        </AppWrapper>
+        {children}
       </body>
     </html>
   );
