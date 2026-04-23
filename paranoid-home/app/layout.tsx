@@ -2,17 +2,17 @@ import type { Metadata, Viewport } from "next";
 import "../styles/globals.css";
 
 export const metadata: Metadata = {
-  title: "Paranoid Home — Your Calm Digital Sanctuary",
+  title: "ArogyaMind — Your Calm Digital Sanctuary",
   description:
     "India's most advanced, gentle & futuristic AI mental-health companion. Personalised counselling chats + instant professional session reports.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "Paranoid Home",
+    title: "ArogyaMind",
   },
   openGraph: {
-    title: "Paranoid Home",
+    title: "ArogyaMind",
     description: "Your Calm Digital Sanctuary",
     type: "website",
   },

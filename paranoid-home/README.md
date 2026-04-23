@@ -1,4 +1,4 @@
-# 🌌 Paranoid Home
+# 🌌 ArogyaMind
 ### India's Gentle & Futuristic AI Mental Health Companion
 
 > *"Like the calm after monsoon rain — your digital sanctuary awaits."*
@@ -10,9 +10,9 @@
 
 ---
 
-## ✦ What is Paranoid Home?
+## ✦ What is ArogyaMind?
 
-Paranoid Home is an **industrial-launch-ready** AI mental health companion platform built for Indian users. It combines:
+ArogyaMind is an **industrial-launch-ready** AI mental health companion platform built for Indian users. It combines:
 
 - 🤖 **Warm, empathetic AI counselling** — counselling-only, never casual, culturally resonant
 - 📄 **Instant professional PDF session reports** — matching exact clinical structure
@@ -26,7 +26,7 @@ Paranoid Home is an **industrial-launch-ready** AI mental health companion platf
 ## 🗂 Folder Structure
 
 ```
-paranoid-home/
+arogyamind/
 ├── app/
 │   ├── layout.tsx              # Root layout + fonts + cosmic background
 │   ├── page.tsx                # Landing page (Hero, Features, Testimonials)
@@ -61,8 +61,8 @@ paranoid-home/
 ### 1. Clone & Install
 
 ```bash
-git clone https://github.com/your-org/paranoid-home.git
-cd paranoid-home
+git clone https://github.com/your-org/arogyamind.git
+cd arogyamind
 npm install
 ```
 
@@ -208,7 +208,7 @@ Response: `[CRISIS_FLAG]` prepended → `CrisisWidget` shown client-side.
 
 ## 📄 Session Report Format
 
-Reports follow the exact structure of the original Paranoid Home clinical document:
+Reports follow the exact structure of the original ArogyaMind clinical document:
 
 ```
 PARANOID HOME
@@ -260,7 +260,7 @@ In `lib/store.ts`:
 |---------|---------|-------|
 | `privacyMode` | `false` | UI toggle — "On-Device Mode" label |
 | `enterpriseMode` | `false` | White-label branding switch |
-| `enterpriseBrand` | `"Paranoid Home"` | Custom brand name |
+| `enterpriseBrand` | `"ArogyaMind"` | Custom brand name |
 
 ---
 
@@ -336,7 +336,7 @@ This is an industrial-launch-ready codebase. PRs welcome for:
 
 ## 📜 License
 
-MIT License — © 2026 Paranoid Home. Built with ♡ for Indian minds.
+MIT License — © 2026 ArogyaMind. Built with ♡ for Indian minds.
 
 ---
 

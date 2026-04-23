@@ -351,7 +351,7 @@ export default function DashboardPage() {
       </div>
 
       <p className="text-center text-white/15 text-xs font-mono mt-8">
-        Paranoid Home · DPDP 2023 · Not medical advice
+        ArogyaMind · DPDP 2023 · Not medical advice
       </p>
     </div>
   );

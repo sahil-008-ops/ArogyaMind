@@ -49,7 +49,7 @@ const FEATURES = [
 
 const TESTIMONIALS = [
   {
-    quote: "Like visiting a quiet temple at 2 AM. Paranoid Home never judges, only listens.",
+    quote: "Like visiting a quiet temple at 2 AM. ArogyaMind never judges, only listens.",
     name: "Priya M.",
     role: "Software Engineer, Bengaluru",
   },
@@ -108,7 +108,7 @@ export default function HomePage() {
               <Sparkles size={14} className="text-white" />
             </div>
             <span className="font-display text-lg text-white/90 tracking-wide">
-              Paranoid Home
+              ArogyaMind
             </span>
           </div>
           <div className="hidden md:flex items-center gap-6 text-sm text-white/60">
@@ -372,7 +372,7 @@ export default function HomePage() {
 
       {/* Footer */}
       <footer className="text-center py-8 text-white/25 text-xs font-mono tracking-wider border-t border-white/5">
-        <p>© 2026 Paranoid Home &nbsp;·&nbsp; Made with ♡ for Indian minds &nbsp;·&nbsp; Privacy-First &nbsp;·&nbsp; DPDP 2023 Compliant</p>
+        <p>© 2026 ArogyaMind &nbsp;·&nbsp; Made with ♡ for Indian minds &nbsp;·&nbsp; Privacy-First &nbsp;·&nbsp; DPDP 2023 Compliant</p>
         <p className="mt-2 text-white/15">This platform is not a substitute for professional medical advice.</p>
       </footer>
     </div>

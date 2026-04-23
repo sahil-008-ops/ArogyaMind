@@ -179,7 +179,7 @@ export const useAppStore = create<AppState>()(
       togglePrivacyMode: () => set(s => ({ privacyMode: !s.privacyMode })),
       enterpriseMode: false,
       setEnterpriseMode: (v) => set({ enterpriseMode: v }),
-      enterpriseBrand: "Paranoid Home",
+      enterpriseBrand: "ArogyaMind",
       setEnterpriseBrand: (brand) => set({ enterpriseBrand: brand }),
 
       // Accessibility
@@ -205,7 +205,7 @@ export const useAppStore = create<AppState>()(
           habitStars: [],
           privacyMode: false,
           enterpriseMode: false,
-          enterpriseBrand: "Paranoid Home",
+          enterpriseBrand: "ArogyaMind",
           reducedMotion: false,
           lowEyeStrain: false,
           textSize: "normal",
@@ -214,7 +214,7 @@ export const useAppStore = create<AppState>()(
       },
     }),
     {
-      name: "paranoid-home-store",
+      name: "arogyamind-store",
       partialize: (s) => ({
         userId: s.userId,
         userName: s.userName,

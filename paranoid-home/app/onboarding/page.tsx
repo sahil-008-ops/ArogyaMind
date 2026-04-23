@@ -61,7 +61,7 @@ export default function Onboarding() {
             </motion.div>
             
             <h1 className="text-4xl md:text-5xl font-display text-white mb-4 drop-shadow-[0_0_15px_rgba(255,255,255,0.5)]">
-              Paranoid Home
+              ArogyaMind
             </h1>
             <p className="text-white/60 text-lg md:text-xl font-light tracking-wide mb-12">
               "You don't have to carry this alone."

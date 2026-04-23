@@ -200,7 +200,7 @@ export default function ChatPage() {
             <Sparkles size={13} className="text-white/90" />
           </div>
           <div>
-            <p className="text-white/90 text-sm font-semibold font-display tracking-wide">Paranoid Home</p>
+            <p className="text-white/90 text-sm font-semibold font-display tracking-wide">ArogyaMind</p>
             <p className="text-white/35 text-xs flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-mint-400 inline-block animate-pulse-soft" />
               {isLoading ? "Listening..." : "Your companion is here"}
